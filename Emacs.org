@@ -42,11 +42,6 @@
   	    ("nongnu" . "https://elpa.nongnu.org/nongnu/")
   	    ("melpa" . "https://melpa.org/packages/")))
 
-  (package-initialize)
-  (unless (package-installed-p 'use-package)
-    (package-refresh-contents)
-    (package-install 'use-package))
-
   (require 'use-package)
   (setq use-package-always-ensure t)
 
@@ -278,8 +273,19 @@
 ** Vertico
 #+begin_src emacs-lisp
   (use-package vertico
-  :init
-  (vertico-mode))
+    :init
+    (vertico-mode))
+
+  (use-package marginalia
+    :init
+    (marginalia-mode 1))
+
+  (use-package embark
+    :bind
+    (("C-." . embark-act)
+     ("C-;" . embark-dwim)))
+
+  (use-package embark-consult)
 #+end_src
 
 ** Orderless
