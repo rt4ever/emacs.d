@@ -445,6 +445,10 @@
     :bind
     (:map markdown-mode-map
           ("C-c C-p" . markdown-preview-mode)))
+
+  ;; 方式 A：用远程 CSS
+  (setq markdown-css-paths
+        '("https://cdn.jsdelivr.net/npm/github-markdown-css/github-markdown.css"))
 #+end_src
 
 * Project
