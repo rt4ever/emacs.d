@@ -399,6 +399,54 @@
                   (setq-local citre-enable-eldoc-integration nil)))))
 #+end_src
 
+** Markdown
+#+begin_src emacs-lisp
+    ;;; --------------------------------------------
+  ;;; markdown-mode
+  ;;; --------------------------------------------
+
+  (use-package markdown-mode
+    :mode
+    (("\\.md\\'" . markdown-mode)
+     ("\\.markdown\\'" . markdown-mode)
+     ("README\\.md\\'" . gfm-mode))
+
+    :init
+    ;; Pandoc is used as the Markdown renderer
+    (setq markdown-command "pandoc")
+
+    ;; Enable Wiki links
+    (setq markdown-enable-wiki-links t)
+
+    ;; Show images automatically
+    :hook
+    ((markdown-mode . visual-line-mode)
+     (markdown-mode . markdown-display-inline-images)
+     (gfm-mode . visual-line-mode)
+     (gfm-mode . markdown-display-inline-images))
+
+    :bind
+    (:map markdown-mode-map
+          ("C-c C-v" . markdown-toggle-inline-images)
+          ("C-c C-o" . markdown-follow-thing-at-point)))
+
+
+  ;;; --------------------------------------------
+  ;;; markdown-preview-mode
+  ;;; --------------------------------------------
+
+  (use-package markdown-preview-mode
+    :after markdown-mode
+
+    :commands
+    (markdown-preview-mode
+     markdown-preview-open-browser)
+
+    :bind
+    (:map markdown-mode-map
+          ("C-c C-p" . markdown-preview-mode)))
+#+end_src
+
 * Project
 #+begin_src emacs-lisp
   (use-package project
