@@ -79,6 +79,19 @@
   (global-display-line-numbers-mode 1)
 
   (setq ring-bell-function 'ignore)
+
+  ;; 自动补全括号
+  (electric-pair-mode 1)
+
+  ;; 高亮匹配括号
+  (show-paren-mode 1)
+
+  ;; 光标在括号内部时也高亮匹配括号
+  (setq show-paren-when-point-inside-paren t)
+
+  ;; 删除左括号时，同时删除配对的右括号
+  (setq electric-pair-delete-adjacent-pairs t)
+
 #+end_src
 
 ** UI
@@ -428,27 +441,22 @@
     :bind
     (:map markdown-mode-map
           ("C-c C-v" . markdown-toggle-inline-images)
-          ("C-c C-o" . markdown-follow-thing-at-point)))
+          ("C-c C-o" . markdown-follow-thing-at-point))
+    
+    :config
+    ;; CSS
+    (setq markdown-css-paths
+          '("https://cdn.jsdelivr.net/gh/blinkfox/typora-vue-theme@master/vue.css"
+            "~/.emacs.d/etc/markdown.css"
+            ))
 
+    ;; Wrap Markdown content
+    (setq markdown-xhtml-body-preamble
+          "<article class=\"markdown-body\">")
 
-  ;;; --------------------------------------------
-  ;;; markdown-preview-mode
-  ;;; --------------------------------------------
+    (setq markdown-xhtml-body-epilogue
+          "</article>"))
 
-  (use-package markdown-preview-mode
-    :after markdown-mode
-
-    :commands
-    (markdown-preview-mode
-     markdown-preview-open-browser)
-
-    :bind
-    (:map markdown-mode-map
-          ("C-c C-p" . markdown-preview-mode)))
-
-  ;; 方式 A：用远程 CSS
-  (setq markdown-css-paths
-        '("https://cdn.jsdelivr.net/npm/github-markdown-css/github-markdown.css"))
 #+end_src
 
 * Project
