@@ -414,50 +414,39 @@
 
 ** Markdown
 #+begin_src emacs-lisp
-    ;;; --------------------------------------------
-  ;;; markdown-mode
-  ;;; --------------------------------------------
 
-  (use-package markdown-mode
-    :mode
-    (("\\.md\\'" . markdown-mode)
-     ("\\.markdown\\'" . markdown-mode)
-     ("README\\.md\\'" . gfm-mode))
+  ;; ==========================================
+  ;; Markdown Tree-sitter
+  ;; ==========================================
 
-    :init
-    ;; Pandoc is used as the Markdown renderer
-    (setq markdown-command "pandoc")
-
-    ;; Enable Wiki links
-    (setq markdown-enable-wiki-links t)
-
-    ;; Show images automatically
+  (use-package markdown-ts-mode
+    :ensure nil
+    :mode (("\\.md\\'" . markdown-ts-mode)
+           ("\\.markdown\\'" . markdown-ts-mode))
     :hook
-    ((markdown-mode . visual-line-mode)
-     (markdown-mode . markdown-display-inline-images)
-     (gfm-mode . visual-line-mode)
-     (gfm-mode . markdown-display-inline-images))
+    (markdown-ts-mode . visual-line-mode)
+    )
 
-    :bind
-    (:map markdown-mode-map
-          ("C-c C-v" . markdown-toggle-inline-images)
-          ("C-c C-o" . markdown-follow-thing-at-point))
-    
-    :config
-    ;; CSS
-    (setq markdown-css-paths
-          '("https://cdn.jsdelivr.net/gh/blinkfox/typora-vue-theme@master/vue.css"
-            "~/.emacs.d/etc/markdown.css"
-            ))
+  ;; ==========================================
+  ;; Markdown Appearance
+  ;; ==========================================
 
-    ;; Wrap Markdown content
-    (setq markdown-xhtml-body-preamble
-          "<article class=\"markdown-body\">")
+  (use-package markdown-ts-appear
+    :vc (:url "https://github.com/Thysrael/markdown-ts-appear"
+         :rev :newest)
+    :hook (markdown-ts-mode . markdown-ts-appear-mode)
+    :custom
+    (markdown-ts-appear-enable-math-preview))
 
-    (setq markdown-xhtml-body-epilogue
-          "</article>"))
+  (use-package mathjax
+    :ensure t
+    :defer t
+    :custom
+    (markdown-ts-appear-enable-math-preview t))
+
 
 #+end_src
+
 
 * Project
 #+begin_src emacs-lisp
